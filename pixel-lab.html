@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DNPals | Pixel character design sheet</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .lab { padding: 28px 0 60px; }
+    .lab h1 { margin-bottom: 4px; }
+    .lab-controls { display: grid; gap: 14px; margin: 18px 0 22px; }
+    .ctl-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .ctl-row > span { width: 92px; font-size: .8rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+    .swatch { width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--line); cursor: pointer; padding: 0; }
+    .swatch.on { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(240, 185, 87, .25); }
+    .pill { padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font: inherit; font-weight: 600; cursor: pointer; }
+    .pill.on { border-color: var(--gold); color: var(--gold-2); background: rgba(240, 185, 87, .12); }
+    .class-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 14px; }
+    .class-card { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 16px 10px 14px; border: 1px solid var(--line); border-radius: 16px;
+      background: radial-gradient(circle at 50% 38%, color-mix(in srgb, var(--c) 22%, transparent), transparent 62%), var(--panel); cursor: pointer; transition: transform .12s, border-color .12s; }
+    .class-card:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--c) 70%, var(--line)); }
+    .class-card.on { border-color: var(--c); box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 30%, transparent); }
+    .class-card canvas { width: 168px; height: 168px; margin: -14px 0 -10px; image-rendering: pixelated; }
+    .class-card strong { font-size: 1rem; }
+    .class-card small { color: var(--muted); }
+    .big { display: grid; grid-template-columns: auto 1fr; gap: 24px; align-items: center; margin: 22px 0; }
+    .big #big { width: 336px; height: 336px; image-rendering: pixelated; border-radius: 18px;
+      background: linear-gradient(#2a2140, #1a1726 70%, #241c16 70%); border: 1px solid var(--line); }
+    .chip-demo { display: inline-flex; align-items: center; gap: 10px; padding: 6px 12px 6px 6px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel-2); }
+    .chip-demo canvas { width: 40px; height: 40px; image-rendering: pixelated; border-radius: 50%; background: #2a2140; }
+    .spec-pill { display: inline-flex; align-items: center; gap: 6px; }
+    .emblem-sm { width: 20px; height: 20px; image-rendering: pixelated; }
+    .emblem-title { width: 32px; height: 32px; image-rendering: pixelated; vertical-align: -6px; margin-right: 10px; }
+    .emblem-gallery { margin-top: 32px; }
+    .emblem-row { display: flex; flex-wrap: wrap; gap: 10px; padding: 12px 0; border-top: 1px solid var(--line); }
+    .emblem-item { margin: 0; width: 92px; display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; }
+    .emblem-item.is-base { width: 100px; }
+    .emblem-item.is-base figcaption { color: var(--gold-2); font-weight: 700; }
+    .emblem-lg { width: 32px; height: 32px; image-rendering: pixelated; }
+    .emblem-item figcaption { font-size: .72rem; color: var(--muted); line-height: 1.2; }
+    .note { font-size: .9rem; color: var(--muted); max-width: 70ch; }
+    @media (max-width: 640px) { .big { grid-template-columns: 1fr; justify-items: center; } .big #big { width: 192px; height: 192px; } }
+  </style>
+</head>
+<body>
+  <main class="container lab">
+    <a class="back" href="./">← Back to DNPals</a>
+    <h1>Pixel character design sheet</h1>
+    <p class="note">Original chibi pixel art for the 11 base classes, drawn in code on a 48×48 grid, with idle, walk and attack animations. Each class is recognizable by its weapon, outfit and colors. Click a class to preview it big; change skin and hair below.</p>
+
+    <section class="panel lab-controls" aria-label="Customize">
+      <div class="ctl-row"><span>Skin</span><div id="skins" class="ctl-row"></div></div>
+      <div class="ctl-row"><span>Hair style</span><div id="styles" class="ctl-row"></div></div>
+      <div class="ctl-row"><span>Hair color</span><div id="hairs" class="ctl-row"></div></div>
+    </section>
+
+    <section class="big">
+      <canvas id="big" width="32" height="32" aria-label="Selected character"></canvas>
+      <div class="stack">
+        <h2 id="big-name">Warrior</h2>
+        <p class="note" id="big-desc"></p>
+        <div>
+          <p class="small muted">How it looks in the top-right corner of the site:</p>
+          <span class="chip-demo"><canvas id="chip" width="32" height="32"></canvas><span><strong>kaizer_88</strong><br><small class="muted" id="chip-sub">Warrior · Lv 1</small></span></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="class-grid" id="grid"></section>
+  </main>
+
+  <script type="module" src="js/pixel-lab.js"></script>
+</body>
+</html>

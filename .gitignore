@@ -1,0 +1,6 @@
+# Local-only files
+.claude/
+deploy.ps1
+dn-sea-patchnotes-2026-12.md
+__pycache__/
+*.log
